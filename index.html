@@ -35,7 +35,7 @@ body.pmon .pm{display:block}.pm b{color:var(--ac)}
 body{transition:background .8s}body.pmon{background:#39303C!important;color:#F6F1EA}
 body.pmon .card,body.pmon .pm{color:var(--ink)}body.pmon .eb{color:#E7D8EB}body.pmon header{background:rgba(57,48,60,.88);color:#F6F1EA}
 .stats{grid-template-columns:repeat(4,1fr)}#prd .grid{grid-template-columns:repeat(2,1fr)}
-.rows .row{display:grid;grid-template-columns:minmax(160px,1fr) 2.2fr;gap:28px;padding:28px 0;border-top:1px solid rgba(57,48,60,.25)}.rows h3{font-size:1.7rem}
+.rows .row{display:grid;grid-template-columns:minmax(160px,1fr) 2.2fr;gap:28px;padding:28px 0;border-top:1px solid rgba(57,48,60,.25)}.rows h3{font-size:1.7rem}.rows .row>div>p:first-child{margin-top:0}
 @media(max-width:640px){.stats{grid-template-columns:1fr 1fr}#prd .grid,.rows .row{grid-template-columns:1fr}}
 .note{font-size:.88rem;border-left:3px solid var(--ac);padding-left:10px;margin-top:12px}.proj .note b{display:inline;font-size:inherit;color:var(--ac)}
 .chip,.btn{font:700 .85rem "DM Sans",sans-serif;border-radius:99px;border:1px solid var(--ac);background:var(--card);color:var(--ink);padding:6px 14px;cursor:pointer;margin:4px 4px 0 0}
@@ -48,12 +48,14 @@ input[type=text],textarea{flex:1;width:100%;font:inherit;padding:10px 14px;borde
 .fb{margin-top:16px}label{display:block;margin:10px 0;font-size:.9rem}
 footer{position:relative;z-index:1;text-align:center;padding:30px;font-size:.9rem}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.about{max-width:680px;font-size:1.1rem}.about p{margin:0 0 1em}
 .prdwrap{display:grid;grid-template-columns:190px 1fr;gap:36px;align-items:start;margin-top:22px}
 .toc{position:sticky;top:86px;display:flex;flex-direction:column;gap:2px;border-left:2px solid rgba(231,216,235,.35);padding-left:14px}
 .toc button{background:none;border:0;color:#E7D8EB;text-align:left;font:500 .92rem "DM Sans",sans-serif;padding:5px 0;cursor:pointer}.toc button:hover{color:#fff}
 .sheet{background:var(--card);color:var(--ink);border-radius:10px;padding:10px 32px 18px}
 .sheet .sh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0 14px;font-size:.88rem;opacity:.75}
 .prow{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--soft)}
+.prow ul,ul.note{margin:0;padding-left:1.2em}.prow li,ul.note li{margin:0 0 .5em}.prow li:last-child{margin:0}ul.note{padding-left:1.6em}
 .prow h3{font-size:1.05rem;margin:0;color:var(--ac)}.prow div{max-width:62ch}
 body.pmon #prd{justify-content:flex-start}
 @media(max-width:760px){.prdwrap{grid-template-columns:1fr}.toc{display:none}.prow{grid-template-columns:1fr;gap:6px}}
@@ -76,13 +78,16 @@ const CONTENT={
  hint:"Move your cursor or drag your finger, and scroll. Curious what's behind this site? Switch on PM Mode at the top right.",
  email:"payalmaru11@gmail.com",
  resume:"Payal_Maru_Resume.pdf", /* upload your PDF to the same folder with this name */
- gc:"payalmaru", /* the code you choose at goatcounter.com, e.g. payal for payal.goatcounter.com */
- life:{title:"Outside work",items:[["Painting","When I’m away from product roadmaps and research, you’ll find me painting landscapes and flowers"],["Writing poems","I write poems, and I co-authored the anthology ‘The Glory of Our Story’."]]},
+ gc:"YOUR_GOATCOUNTER_CODE", /* the code you choose at goatcounter.com, e.g. payal for payal.goatcounter.com */
+ life:{title:"Outside work",items:[["Painting","When I’m away from product roadmaps and research, you’ll find me painting landscapes and flowers."],["Writing poems","I write poems, and I co-authored the anthology ‘The Glory of Our Story’."]]},
  linkedin:"https://linkedin.com/in/payal-maru/",
- w3fKey:"3a3db7f4-b2b0-42b6-9fbf-34c498799544", /* paste your free key from web3forms.com to receive feedback by email */
+ w3fKey:"YOUR_WEB3FORMS_ACCESS_KEY", /* paste your free key from web3forms.com to receive feedback by email */
  aboutTitle:"Where I'm coming from",
- about:"At Juspay I sit between product design, engineering, ops, compliance, support and customers, turning pain into product requirements. Before that I built AI and NLP features for a pharmacovigilance platform at Rxlogix. IIT Delhi, Chemical Engineering.",
- stats:[["20+","merchant go-lives handled"],["60%","faster RCA reports"],["60%","less friction"],["40%","faster first response"]],
+ about:`<p>I studied Chemical Engineering at <b>IIT Delhi</b>. Over the past <b>3.5 years</b>, I’ve worked across software engineering and product solutions at <b>RxLogix</b> and <b>Juspay</b>.</p>
+<p>At <b>RxLogix</b>, I worked as a Software Engineer, building AI and NLP features for a pharmacovigilance platform. Today, as a Product Solution Engineer at <b>Juspay</b>, I work at the intersection of customers, product design, engineering, operations, compliance, and support.</p>
+<p>My time at Juspay has given me a strong foundation in payments, APIs, and AI. Along the way, I’ve learned where I do my best work. It’s in conversations with users, uncovering the real problem behind a request, and collaborating with engineering to build a solution that makes a difference.</p>
+<p>I’m now looking to bring that mindset into a Product Manager role, where I can own the journey from customer discovery to delivery and measure success through meaningful customer outcomes.</p>
+<p><b>My approach is simple. Stay curious, get close to the problem, and build with purpose.</b></p>`,
  projects:[
  {tag:"AI and operations",title:"RCA Automation",
   problem:"Incident reports were slow and manual, with evidence scattered across documents, logs, tickets and data.",
@@ -102,8 +107,8 @@ const CONTENT={
  {tag:"Side project",title:"Linky, a chain-reaction trivia game",
   problem:"Trivia gets stale. I wanted a quick loop where each answer starts with the last letter of the previous one.",
   decision:"Defined timed rounds, scoring, multipliers and answer review, then directed AI-assisted development with Gemini judging open-ended answers.",
-  result:"Live on Vercel. Playtests led to easier opening letters and broader topics.",link:"https://linky-sand.vercel.app",
-  pm:"<b>What I learned:</b> Players left when the first question felt too hard, so I made opening letters easier and widened topics. <b>Metric I'd watch:</b> share of players who finish their first round."}],
+  result:"Live on Vercel. Players can create chain links based on their answers.",link:"https://linky-sand.vercel.app",
+  pm:["<b>Metric I'd watch:</b> I would like to check the time to generate and evaluate a question.","<b>Challenges:</b> Since Linky relies on Gemini for both answer evaluation and question generation, the requests happen sequentially. I addressed this by refining the prompts, reducing unnecessary AI requests and pausing the timer during evaluation. I also identified parallel processing as a future opportunity."]}],
  demo:{title:"Playground: when search finds nothing",
   intro:"In a quick-commerce app like Zepto, a search with no result is usually a dead end. Try a search that doesn't exist, then switch who is shopping.",
   ph:"Search for something, e.g. dragon fruit pizza",tries:["dragon fruit pizza","unicorn cupcakes","milk"],
@@ -122,15 +127,15 @@ const CONTENT={
  prd:{title:"This site, as a product",
   banner:"Whatever you were doing on this site, we were analysing. Here is the case study and PRD behind it, and your own session report is at the end. Switch PM Mode off at the top right to go back.",
   items:[["Problem","Portfolios claim someone is a good PM. Hiring managers skim and rarely see how that person actually thinks."],
-   ["Users","Hiring managers, recruiters, PM peers and mentors."],
+   ["Users",["Hiring managers","Recruiters","PM peers","Mentors","Friends"]],
    ["Insight","The strongest proof of product thinking is a product. So the portfolio runs as one, with users, hypotheses and success metrics."],
    ["Solution","A site that reacts to you, shows my work as problem, decision and result, and turns your visit into a session report."],
    ["Goal","Turn the time visitors spend here into insight: see how they interact, measure it with success metrics, and use it to improve the site."],
-   ["Non-goals","Maximising time on page for its own sake, tracking people across the web, collecting personal data."],
-   ["Success metrics","Reach: visitors who get to the case studies. Engagement: time spent on them. Activation: tried the search demo. Intent: sent feedback. Guardrails: reduced motion respected, fast load, nothing leaves your device without a click."],
-   ["Hypotheses","H1: a background you can paint and click to recolour keeps visitors exploring longer (variant B vs A). H2: seeing your own session report makes feedback more likely."],
-   ["Trade-offs","Delight vs accessibility: motion is off for reduced-motion users. Insight vs privacy: stats are computed on your device. Depth vs skimming: proof points and short case studies come first."],
-   ["Roadmap","Now: this version. Each visit is measured on the visitor's own device, and visitors are split 50/50 into variants A and B. Next: count real visitors with GoatCounter so A and B can be compared (visits, reached case studies, tried the demo, opened PM Mode, sent feedback). Later: more case studies and a product teardown, chosen from what the numbers and feedback show."]]}
+   ["Non-goals",["Maximising time on page for its own sake","Tracking people across the web","Collecting anything beyond behavioural data on this site"]],
+   ["Success metrics",["<b>Reach:</b> visitors who get to the case studies","<b>Engagement:</b> time spent on the case studies","<b>Activation:</b> tried the search demo","<b>Intent:</b> sent feedback","<b>Guardrails:</b> reduced motion respected, fast load, only anonymous behavioural data is collected, and session details are shared only if the visitor sends them with feedback"]],
+   ["Hypotheses",["<b>H1:</b> a background you can paint and click to recolour keeps visitors exploring longer (variant B vs A)","<b>H2:</b> seeing your own session report makes feedback more likely"]],
+   ["Trade-offs",["<b>Delight vs accessibility:</b> motion is off for reduced-motion users","<b>Insight vs privacy:</b> stats are computed on your device","<b>Depth vs skimming:</b> proof points and short case studies come first"]],
+   ["Roadmap",["<b>Now:</b> this version. Visitors are split 50/50 into variants A and B, and each visit is measured on the visitor’s own device","<b>Next:</b> count real visitors with GoatCounter so A and B can be compared (visits, reached case studies, tried the demo, opened PM Mode, sent feedback)","<b>Later:</b> more case studies and a product teardown, chosen from what the numbers and feedback show"]]]}
 };
 /* ============ END OF EDITABLE TEXT ============ */
 
@@ -147,18 +152,18 @@ $('#logo').textContent=C.name;
 $('#foot').innerHTML=`${C.name} · <a href="mailto:${C.email}">${C.email}</a> · <a href="${C.linkedin}" target="_blank" rel="noopener">LinkedIn</a> · <a href="${C.resume}" target="_blank" rel="noopener" data-res="1">Resume</a><br>Curious how this site works as a product? Switch on PM Mode at the top right.`;
 $('#app').innerHTML=`
 <section id="hero" data-n="Intro"><p class="eb">${C.role}</p><h1>${C.hello}</h1><p class="lead">${C.tagline}</p><p class="hint">${C.hint}</p></section>
-<section id="about" data-n="About"><p class="eb">Step 1: Discover</p><h2>${C.aboutTitle}</h2><p class="lead">${C.about}</p><div class="stats">${C.stats.map(s=>`<div class="card"><b>${s[0]}</b>${s[1]}</div>`).join('')}</div></section>
-<section id="work" data-n="Work"><p class="eb">Step 2: Define</p><h2>Case studies</h2><div class="rows">${C.projects.map(p=>`<article class="row proj"><div><span class="tag">${p.tag}</span><h3>${p.title}</h3>${p.link?`<a href="${p.link}" target="_blank" rel="noopener">Try it</a>`:''}</div><div><p><b>Problem</b>${p.problem}</p><p><b>Decision</b>${p.decision}</p><p><b>Result</b>${p.result}</p><p class="note">${p.pm}</p></div></article>`).join('')}</div></section>
-<section id="play" data-n="Playground"><p class="eb">Step 3: Build and test</p><h2>${D.title}</h2><p class="lead">${D.intro}</p>
+<section id="about" data-n="About"><h2>${C.aboutTitle}</h2><div class="about">${C.about}</div></section>
+<section id="work" data-n="Work"><h2>Case studies</h2><div class="rows">${C.projects.map(p=>`<article class="row proj"><div><span class="tag">${p.tag}</span><h3>${p.title}</h3>${p.link?`<a href="${p.link}" target="_blank" rel="noopener">Try it</a>`:''}</div><div><p><b>Problem</b>${p.problem}</p><p><b>Decision</b>${p.decision}</p><p><b>Result</b>${p.result}</p>${Array.isArray(p.pm)?`<ul class="note">${p.pm.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p class="note">${p.pm}</p>`}</div></article>`).join('')}</div></section>
+<section id="play" data-n="Playground"><h2>${D.title}</h2><p class="lead">${D.intro}</p>
 <div class="card"><div>${Object.entries(D.personas).map(([k,p])=>`<button class="chip${k===who?' on':''}" data-who="${k}">${p.label}</button>`).join('')}</div>
 <form id="sf"><input type="text" id="q" placeholder="${D.ph}" autocomplete="off" aria-label="Search"><button class="btn">Search</button></form>
 <div>${D.tries.map(t=>`<button type="button" class="chip" data-q="${t}">${t}</button>`).join('')}</div><div id="res" aria-live="polite"></div></div><article class="card proj" style="margin-top:16px"><h3>Case study: recovering zero-result searches</h3>${D.cs.map(r=>`<p><b>${r[0]}</b>${r[1]}</p>`).join('')}</article></section>
-<section id="life" data-n="Outside work"><p class="eb">Beyond the job</p><h2>${C.life.title}</h2><div class="grid">${C.life.items.map(r=>`<div class="card"><h3>${r[0]}</h3>${r[1]}</div>`).join('')}</div></section>
+<section id="life" data-n="Outside work"><p class="eb">Beyond the job</p><h2>${C.life.title}</h2><div class="rows">${C.life.items.map(r=>`<div class="row"><div><h3>${r[0]}</h3></div><div><p>${r[1]}</p></div></div>`).join('')}</div></section>
 <section id="prd" class="pmonly" data-n="Site case study"><p class="eb">PM Mode: this site as a product</p><h2>${C.prd.title}</h2><p class="lead">${C.prd.banner}</p>
 <div class="prdwrap"><nav class="toc" aria-label="PRD sections">${C.prd.items.map((r,i)=>`<button data-go="p${i}">${r[0]}</button>`).join('')}<button data-go="report">Your session report</button></nav>
-<div class="sheet"><div class="sh"><span>PRD · Portfolio site · v1</span><span>Status: live · Owner: Payal</span></div>${C.prd.items.map((r,i)=>`<div class="prow" id="p${i}"><h3>${r[0]}</h3><div>${r[1]}</div></div>`).join('')}</div></div>
+<div class="sheet"><div class="sh"><span>PRD · Portfolio site · v1</span><span>Status: live · Owner: Payal</span></div>${C.prd.items.map((r,i)=>`<div class="prow" id="p${i}"><h3>${r[0]}</h3><div>${Array.isArray(r[1])?`<ul>${r[1].map(x=>`<li>${x}</li>`).join('')}</ul>`:r[1]}</div></div>`).join('')}</div></div>
 <div class="pm" id="abp" style="margin-top:16px"></div></section>
-<section id="report" class="pmonly" data-n="Report"><p class="eb">Step 4: Measure</p><h2>${R.title}</h2><p class="lead">${R.intro}</p>
+<section id="report" class="pmonly" data-n="Report"><h2>${R.title}</h2><p class="lead">${R.intro}</p>
 <div class="card"><div id="rep"></div><div id="ins"></div></div>
 <div class="card fb"><h3>${R.fbTitle}</h3><textarea id="fb" rows="4" placeholder="${R.ph}"></textarea><label><input type="checkbox" id="att"> ${R.attach}</label><button class="btn" id="send">Send feedback</button><p id="st" class="mut" aria-live="polite"></p></div></section>`;
 
@@ -194,7 +199,7 @@ function onScroll(){const h=document.documentElement.scrollHeight-innerHeight,p=
 addEventListener('scroll',onScroll,{passive:true});
 
 /* A/B variant (decided in the browser, no backend) */
-function abUI(){$('#abp').innerHTML=`<b>A/B test:</b> you're in variant <b>${V}</b> (${V==='B'?'background changes colour when you click or paint over the whole screen':'calm static background'}). Compare: <button class="chip" data-v="A">View A</button><button class="chip" data-v="B">View B</button><br>Visitors are assigned at random and remembered. With no backend I can't pool results, so the variant travels with feedback only when a visitor attaches their report.`}
+function abUI(){$('#abp').innerHTML=`<b>A/B test:</b> you're in variant <b>${V}</b> (${V==='B'?'background changes colour when you click or paint over the whole screen':'calm static background'}). Compare: <button class="chip" data-v="A">View A</button><button class="chip" data-v="B">View B</button><br>Visitors are assigned at random and remembered. If you share feedback with your session report, only then can I see your details.`}
 function setV(v){V=v;try{localStorage.setItem('v',v)}catch(e){}document.body.style.background=(V==='A'||RM)?S[1]:S[BGI];cells.clear();ctx.clearRect(0,0,cv.width,cv.height);abUI()}
 document.body.style.background=(V==='A'||RM)?S[1]:S[BGI];abUI();
 
@@ -224,7 +229,7 @@ addEventListener('click',e=>{T.clicks++;if(!e.target.closest('button,a,input,tex
 const sum=()=>{const s=Math.round((Date.now()-T.t0)/1000),d=Object.entries(T.dwell).sort((a,b)=>b[1]-a[1]);return{s,d,top:d[0]?d[0][0]:'-'}};
 function render(){const{s,top}=sum(),rows=[['Time on site',`${Math.floor(s/60)}m ${s%60}s`],['Scrolled',Math.round(T.max*100)+'%'],['Cursor path',Math.round(T.dist/innerHeight)+' screens'],['Clicks',T.clicks],['Searches tried',T.s],['PM Mode toggles',T.pm],['Longest on',top],['Your variant',V]];
  $('#rep').innerHTML=rows.map(r=>`<div><b>${r[1]}</b>${r[0]}</div>`).join('');
- const dw=n=>T.dwell[n]||0,sc=[['Reach','Got to the case studies',dw('Work')>0],['Engagement','Spent 15 seconds or more on the case studies',dw('Work')>=15],['Activation','Tried the search demo',T.s>0],['Depth','Scrolled most of the page',T.max>=.75]],hit=sc.filter(x=>x[2]).length;
+ const dw=n=>T.dwell[n]||0,sc=[['Reach','Got to the case studies',dw('Work')>0],['Engagement','Spent 15 seconds or more on the case studies',dw('Work')>=15],['Depth','Scrolled most of the page',T.max>=.75]],hit=sc.filter(x=>x[2]).length;
  $('#ins').innerHTML=`<h3>Your visit as success metrics</h3>`+sc.map(x=>`<p>${x[2]?'✅':'⬜'} <b>${x[0]}:</b> ${x[1]}</p>`).join('')+`<p><b>Insight:</b> ${hit>=3?'You explored deeply, so the content and demo are doing their job.':hit>=2?`You completed ${hit} of ${sc.length} steps. I'd study what sits between your last step and the next.`:'This was a quick skim. If most visitors do this, the first screen needs a clearer reason to keep going.'}${top==='-'?'':` You lingered longest on “${top}”, so that's where I'd keep my strongest proof.`}</p>`}
 setInterval(()=>{if(document.visibilityState==='visible'){where();T.dwell[cur]=(T.dwell[cur]||0)+1;if(cur==='Report')render()}},1000);
 $('#send').onclick=async()=>{const m=$('#fb').value.trim(),st=$('#st');if(!m){st.textContent='Write a few words first.';return}
