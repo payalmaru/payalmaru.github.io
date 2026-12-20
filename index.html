@@ -48,6 +48,9 @@ input[type=text],textarea{flex:1;width:100%;font:inherit;padding:10px 14px;borde
 .fb{margin-top:16px}label{display:block;margin:10px 0;font-size:.9rem}
 footer{position:relative;z-index:1;text-align:center;padding:30px;font-size:.9rem}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#mode{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:12;display:none;box-shadow:0 6px 20px rgba(57,48,60,.25)}
+body.canmode #mode{display:block}body.pmon #mode{display:none}
+body.paintmode{touch-action:none;overscroll-behavior:none}body.pmon{touch-action:auto!important}
 .about{max-width:680px;font-size:1.1rem}.about p{margin:0 0 1em}
 .prdwrap{display:grid;grid-template-columns:190px 1fr;gap:36px;align-items:start;margin-top:22px}
 .toc{position:sticky;top:86px;display:flex;flex-direction:column;gap:2px;border-left:2px solid rgba(231,216,235,.35);padding-left:14px}
@@ -66,7 +69,7 @@ body.pmon #prd{justify-content:flex-start}
 <canvas id="c"></canvas>
 <header><b id="logo"></b>
 <button id="pmb" role="switch" aria-checked="false"><span></span>PM Mode</button></header>
-<main id="app"></main>
+<main id="app"></main><button id="mode" class="btn" type="button"></button>
 <footer id="foot"></footer>
 <script>
 /* ============ EDIT YOUR TEXT HERE (everything visible on the page lives in this block) ============ */
@@ -75,7 +78,8 @@ const CONTENT={
  role:"From Engineer to Product Manager",
  hello:"Hi, I'm Payal.",
  tagline:"I turn messy problems into products people actually adopt.",
- hint:"Move your cursor or drag your finger, and scroll. Curious what's behind this site? Switch on PM Mode at the top right.",
+ hint:"Move your cursor and scroll. Curious what's behind this site? Switch on PM Mode at the top right.",
+ hintTouch:"Paint the screen with your finger. Tap to change the colour, or tap Scroll to read on. Curious what's behind this site? Switch on PM Mode at the top right.",
  email:"payalmaru11@gmail.com",
  resume:"Payal_Maru_Resume.pdf", /* upload your PDF to the same folder with this name */
  gc:"YOUR_GOATCOUNTER_CODE", /* the code you choose at goatcounter.com, e.g. payal for payal.goatcounter.com */
@@ -200,8 +204,12 @@ addEventListener('scroll',onScroll,{passive:true});
 
 /* A/B variant (decided in the browser, no backend) */
 function abUI(){$('#abp').innerHTML=`<b>A/B test:</b> you're in variant <b>${V}</b> (${V==='B'?'background changes colour when you click or paint over the whole screen':'calm static background'}). Compare: <button class="chip" data-v="A">View A</button><button class="chip" data-v="B">View B</button><br>Visitors are assigned at random and remembered. If you share feedback with your session report, only then can I see your details.`}
-function setV(v){V=v;try{localStorage.setItem('v',v)}catch(e){}document.body.style.background=(V==='A'||RM)?S[1]:S[BGI];cells.clear();ctx.clearRect(0,0,cv.width,cv.height);abUI()}
-document.body.style.background=(V==='A'||RM)?S[1]:S[BGI];abUI();
+/* phones: a thumb drag normally scrolls, so variant B starts in Paint mode and a button switches to Scroll */
+const TOUCH=matchMedia('(pointer: coarse)').matches;let PAINTMODE=true;
+function applyMode(){const can=TOUCH&&V==='B'&&!RM;document.body.classList.toggle('canmode',can);document.body.classList.toggle('paintmode',can&&PAINTMODE);$('#mode').textContent=PAINTMODE?'Scroll ↓':'Paint';$('#hero .hint').textContent=can?C.hintTouch:C.hint}
+$('#mode').onclick=()=>{PAINTMODE=!PAINTMODE;applyMode();ev(PAINTMODE?'mode-paint':'mode-scroll');if(!PAINTMODE&&scrollY<60)scrollTo({top:Math.round(innerHeight*.85),behavior:'smooth'})};
+function setV(v){V=v;try{localStorage.setItem('v',v)}catch(e){}applyMode();document.body.style.background=(V==='A'||RM)?S[1]:S[BGI];cells.clear();ctx.clearRect(0,0,cv.width,cv.height);abUI()}
+document.body.style.background=(V==='A'||RM)?S[1]:S[BGI];applyMode();abUI();
 
 /* PM mode */
 const sent={},gcOn=C.gc&&!C.gc.startsWith('YOUR');
